@@ -1,18 +1,17 @@
 // src/firebase.js
+
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
-// ⚠️  REPLACE these values with your own Firebase project config.
-// Go to: https://console.firebase.google.com → Your Project → Project Settings → Your Apps → Web App
 const firebaseConfig = {
-  apiKey: "AIzaSyAs63Vfbt74eYupDfld16-XAF-DDNIE8e4",
-  authDomain: "notes-app-f108d.firebaseapp.com",
-  projectId: "notes-app-f108d",
-  storageBucket: "notes-app-f108d.firebasestorage.app",
-  messagingSenderId: "580670368589",
-  appId: "1:580670368589:web:4dc57d310809e2fe22a504",
-  measurementId: "G-BV8EB5R9FL"
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.REACT_APP_FIREBASE_APP_ID,
+  measurementId: process.env.REACT_APP_FIREBASE_MEASUREMENT_ID,
 };
 
 const app = initializeApp(firebaseConfig);
